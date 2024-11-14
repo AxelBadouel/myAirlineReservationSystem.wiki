@@ -31,10 +31,26 @@ In addition to these 2 frontend apps, we will also have the following sections:
 * Employee service: to handle requests and serve the employees' client-side app
 
 Security features will be added at the end once the app is functional.
+![systemdesign drawio](https://github.com/user-attachments/assets/89811fb7-28bb-46b5-9191-f3ae76ef7cba)
 
-## How the working app should work
+Employees database not included because this app is supposed to handle the just the services offered by the client company and not its associates. Although such a table could be useful for authorization and authentication, I didn't think it necessary to include it at this point of the development. The lose coupling makes it easy to ad such a resource in the future without having to change much (if anything) about the system.
 
-### Customer version of the app
+## Structure of the various components
 
+### 1. Customer database
+The various elements of the table are already listed in the previous section. A column containing the id of the flights will act as foreign key.
 
-### Employee version of the app
+### 2. Flights database
+The various elements of the table are already listed in the previous section
+
+### 3. Customer service
+
+### 4. Flight service
+
+### 5. Employee service
+
+### 6. Gate service
+
+### 7. Customer client-side
+
+### 8. Employee client-side
