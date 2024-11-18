@@ -2,7 +2,7 @@
 
 ## Architectural decisions
 
-For this project I use no frameworks as the goal here is to acquire a deeper understanding of the programming languages. MySQL for the database, Java for the backend and HTML, CSS, JavaScript for the frontend.
+For this project I use no frameworks on Backend as the goal here is to acquire a deeper understanding of the Java programming language as for the frontend, I'll use Angular for the Customer app and React for the Employee app and MySQL will be used for the database.
 A future version with frameworks will be created eventually.
 
 The app is implemented using a microservice architecture. There will be for all intents and purposes 2 different client-side apps utilizing the same servers.
@@ -25,32 +25,43 @@ In addition to these 2 frontend apps, we will also have the following sections:
 * A table containing flight data (cancelled, rescheduled, airline, ticket costs(for economy, premium, business classes), date, length of flight, city of origin destination, amount of luggage per person and cost for extra luggage, available seats in economy, premium, business classes)
 
 2. The **backend** will be made up of the following microservices:
-* Gate service: All client-to-server and service-to-service requests and responses will pass through this service and will be directed where appropriate. This will also make it easier to handle security afterwards and ensure lose coupling between the different parts
-* Customer service: to handle requests and serve the customers' client-side app
-* Flight service: to handle requests and serve the customers' and employees' client-side apps
-* Employee service: to handle requests and serve the employees' client-side app
+* Gate microservice: All client-to-server and microservice-to-microservice requests and responses will pass through this service and will be directed where appropriate. This will also make it easier to handle security afterwards and ensure lose coupling between the different parts
+* Customer microservice: This will handle requests and serve the customers' client-side app
+* Flight microservice: This will handle requests and serve the customers' and employees' client-side apps
+* Employee microservice: This will handle requests and serve the employees' client-side app
+* Data Access microservice: This will handle data access by the various microservices. I originally intended to add Data Access Objects to each microservice but given that the employees would have to access the same data as the customers and since I dont want the different services to communicate directly for safety reasons, I would have had to add the same code in the DAO from the customer and flight microservices in a DAO written for the employee microservice which is to much code to duplicate. Another solution would have been to pass through the Gate microservice (which was my original solution) but this would have been too slow.
 
 Security features will be added at the end once the app is functional.
-![systemdesign drawio](https://github.com/user-attachments/assets/89811fb7-28bb-46b5-9191-f3ae76ef7cba)
+![systemdesign drawio](https://github.com/user-attachments/assets/41708e49-a325-4275-a86e-b78035139fca)
 
 Employees database not included because this app is supposed to handle the just the services offered by the client company and not its associates. Although such a table could be useful for authorization and authentication, I didn't think it necessary to include it at this point of the development. The lose coupling makes it easy to ad such a resource in the future without having to change much (if anything) about the system.
 
 ## Structure of the various components
 
-### 1. Customer database
-The various elements of the table are already listed in the previous section. A column containing the id of the flights will act as foreign key.
+### 1. Databases Architecture
+For this simple project, the database will consist in 2 schemas. Each with only one table for now. The tables will be the ones mentioned above and have the structure already defined. In addition to this, the customer table will have one more column containing the id of the flights will act as foreign key.
 
-### 2. Flights database
-The various elements of the table are already listed in the previous section
+### 2. Microservices Architecture
+All microservices with the exception of the **Gate service** will have the following architecture.
 
-### 3. Customer service
 
-### 4. Flight service
+![systemdesign drawio](https://github.com/user-attachments/assets/6be54130-f8dd-4813-88b4-03bfec64a7e5)
 
-### 5. Employee service
 
-### 6. Gate service
+Each microservice will have:
+* A controller object to interact with the Gate microservice and the services of this microservice
+* A service object to handle all interactions with the DAO
+* A Data Access Object (DAO) to connect with the data base and implement queries to filter the DB if necessary
+* A Data Transfer Object (DTO) this will be the blueprint for the objects that will be passed to and received from the Frontend and
 
-### 7. Customer client-side
 
-### 8. Employee client-side
+### 3. Gate Microservice Architecture
+![systemdesign drawio](https://github.com/user-attachments/assets/0aaf5fdf-0ffa-4b3e-b4b8-bae902dbdd55)
+
+### 4. Data Access Microservice Architecture
+![systemdesign drawio](https://github.com/user-attachments/assets/7a1cea2c-04ae-4031-b589-82477263d6ef)
+
+### 5. Client-side Architecture
+![systemdesign drawio](https://github.com/user-attachments/assets/f120e21f-1c17-434a-a850-c396509785fd)
+
+This architecture will be built and designed according to how the various parts are supposed to be implemented and communicate with one another in the respective frameworks used for the different apps.
